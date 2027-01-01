@@ -312,17 +312,6 @@ function Player({ item, siblings, prefs }: { item: MediaItem; siblings: MediaIte
         </View>
       ) : null}
 
-      {status === 'error' ? (
-        <View style={styles.errorBox}>
-          <Ionicons name="alert-circle-outline" size={36} color={colors.danger} />
-          <Text style={styles.errorText}>This file can’t be played on this device.</Text>
-          <Text style={styles.errorDetail}>{error?.message ?? 'Unsupported codec or damaged file.'}</Text>
-          <Pressable onPress={() => router.back()} style={styles.errorBtn}>
-            <Text style={{ color: colors.text }}>Go back</Text>
-          </Pressable>
-        </View>
-      ) : null}
-
       {resumeFrom !== null ? (
         <Pressable
           style={[styles.resume, { top: insets.top + 60 }]}
@@ -410,6 +399,18 @@ function Player({ item, siblings, prefs }: { item: MediaItem; siblings: MediaIte
       {subs.error ? (
         <View style={[styles.resume, { top: insets.top + 100 }]}>
           <Text style={styles.resumeText}>{subs.error}</Text>
+        </View>
+      ) : null}
+
+      {/* Drawn last so the error sits above the controls. */}
+      {status === 'error' ? (
+        <View style={styles.errorBox}>
+          <Ionicons name="alert-circle-outline" size={36} color={colors.danger} />
+          <Text style={styles.errorText}>This file can’t be played on this device.</Text>
+          <Text style={styles.errorDetail}>{error?.message ?? 'Unsupported codec or damaged file.'}</Text>
+          <Pressable onPress={() => router.back()} style={styles.errorBtn}>
+            <Text style={{ color: colors.text }}>Go back</Text>
+          </Pressable>
         </View>
       ) : null}
 
